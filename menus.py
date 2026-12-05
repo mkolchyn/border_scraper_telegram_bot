@@ -11,8 +11,8 @@ def build_main_menu(lang: str):
     return [
         [InlineKeyboardButton(BUTTONS[lang]["current"], callback_data="current")],
         [InlineKeyboardButton(BUTTONS[lang]["stats"], callback_data="stats")],
-        [InlineKeyboardButton(BUTTONS[lang]["estimations"], callback_data="estimations")],
-        [InlineKeyboardButton(BUTTONS[lang]["notifications"], callback_data="notifications")],
+        # [InlineKeyboardButton(BUTTONS[lang]["estimations"], callback_data="estimations")],
+        # [InlineKeyboardButton(BUTTONS[lang]["notifications"], callback_data="notifications")],
     ]
 
 def build_current_menu(lang: str):
