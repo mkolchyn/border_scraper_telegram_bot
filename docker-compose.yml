@@ -11,7 +11,7 @@ services:
       - db
 
   db:
-    image: postgres:18
+    image: postgres:16
     container_name: border_scraper_telegram_db
     restart: always
     environment:
@@ -22,7 +22,7 @@ services:
     ports:
       - "0.0.0.0:5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
       - ./db:/docker-entrypoint-initdb.d
       - ./db_backup/backups:/backups
 
