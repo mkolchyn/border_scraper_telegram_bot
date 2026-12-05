@@ -126,8 +126,11 @@ def set_user_lang(user: User, lang: str):
 
 def fetch_data_from_api(url):
     """Fetch JSON data from the provided API."""
-    response = requests.get(url)
-    
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36'
+    }
+    response = requests.get(url, headers=headers)
+
     if response.status_code == 200:
         return response.json()
     else:
