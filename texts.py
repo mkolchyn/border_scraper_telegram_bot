@@ -13,8 +13,8 @@ MAIN_MENU = {
             "Here you can track queues at border crossing points from <b>Belarus ➝ EU</b>:\n"
             "• in real-time;\n"
             "• view historical statistics;\n"
-            "• estimate border crossing speed;\n"
-            "• receive notifications for your saved cars.\n\n"
+            "<s>• estimate border crossing speed;</s>\n"
+            "<s>• receive notifications for your saved cars.</s>\n\n"
             "➡️ <i>Choose an option below to get started:</i>"
         )
     },
@@ -24,8 +24,8 @@ MAIN_MENU = {
             "Здесь вы можете отслеживать очереди на границе из <b>Беларуси ➝ ЕС</b>:\n"
             "• в реальном времени;\n"
             "• смотреть историческую статистику;\n"
-            "• оценивать скорость прохождения границы;\n"
-            "• получать уведомления по сохраненным машинам.\n\n"
+            "<s>• оценивать скорость прохождения границы;</s>\n"
+            "<s>• получать уведомления по сохраненным машинам.</s>\n\n"
             "➡️ <i>Выберите действие ниже, чтобы начать:</i>"
         )
     }   
