@@ -14,7 +14,8 @@ MAIN_MENU = {
             "• in real-time;\n"
             "• view historical statistics;\n"
             "<s>• estimate border crossing speed;</s>\n"
-            "<s>• receive notifications for your saved cars.</s>\n\n"
+            "<s>• receive notifications for your saved cars;</s>\n"
+            "• receive notifications for the queue status.\n\n"
             "➡️ <i>Choose an option below to get started:</i>"
         )
     },
@@ -25,7 +26,8 @@ MAIN_MENU = {
             "• в реальном времени;\n"
             "• смотреть историческую статистику;\n"
             "<s>• оценивать скорость прохождения границы;</s>\n"
-            "<s>• получать уведомления по сохраненным машинам.</s>\n\n"
+            "<s>• получать уведомления по сохраненным машинам;</s>\n"
+            "• получать уведомления о кол-ве машин в очереди.\n\n"
             "➡️ <i>Выберите действие ниже, чтобы начать:</i>"
         )
     }   
