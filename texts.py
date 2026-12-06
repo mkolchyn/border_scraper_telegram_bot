@@ -44,6 +44,9 @@ CURRENT = {
             "➡️ <i>Choose a border crossing point:</i>"
         ),
         "choose_border_point": "Choose a border crossing point:",
+        "queue": "Queue",
+        "last_hour": "Passed in the last hour",
+        "last_day": "Passed in the last 24 hours",
     },
     "ru": {
         "current_info": (
@@ -55,7 +58,9 @@ CURRENT = {
             "➡️ <i>Выберите пограничный пункт:</i>"
         ),
         "choose_border_point": "Выберите пограничный пункт:",
-
+        "queue": "Очередь",
+        "last_hour": "Прошло за последний час",
+        "last_day": "Прошло за последние 24 часа",
     }
 }
 

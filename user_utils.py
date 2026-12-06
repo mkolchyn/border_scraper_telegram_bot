@@ -159,6 +159,15 @@ def get_queue_length_current(checkpoint_id: str, utc_offset_hours: int = 3):
     except Exception as e:
         print(f"Error: {e}")
 
+def get_checkpoint_statistics(checkpoint_id: str):
+    """Vehicles passed in the last hour and last day, or None on error."""
+    try:
+        url = f"https://belarusborder.by/info/monitoring/statistics?token=test&checkpointId={checkpoint_id}"
+        return fetch_data_from_api(url)
+    except Exception as e:
+        print(f"Error: {e}")
+        return None
+
 def get_user_cars_current_status(car: str, car_type: str):
     """Check if 'car' is currently in any queue zones."""
     buffer_zones = {
