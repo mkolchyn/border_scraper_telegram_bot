@@ -32,6 +32,7 @@ from user_utils import (
     set_user_lang, 
     send_or_edit_photo, 
     get_queue_length_current,
+    get_checkpoint_statistics,
     set_user_car_into_db,
     remove_user_car_from_db,
     get_user_cars_current_status,
@@ -83,6 +84,22 @@ async def menu(update: Update, context: ContextTypes.DEFAULT_TYPE):
             reply_markup=InlineKeyboardMarkup(build_main_menu(user_lang)),
             parse_mode=ParseMode.HTML
         )
+
+
+VEHICLE_ICONS = {"car": "🚗", "truck": "🚚", "bus": "🚌", "motorcycle": "🏍️"}
+
+# Vehicle types each checkpoint reports (kozlovichi is trucks only, brest_bts has no trucks)
+POINT_VEHICLES = {
+    "benyakoni": ("car", "truck", "bus", "motorcycle"),
+    "kamenny_log": ("car", "truck", "bus", "motorcycle"),
+    "grigorovschina": ("car", "truck", "bus", "motorcycle"),
+    "brest_bts": ("car", "bus", "motorcycle"),
+    "kozlovichi": ("truck",),
+}
+
+
+def counts_line(counts: dict, border_point: str) -> str:
+    return "    ".join(f"{VEHICLE_ICONS[t]} {counts[t]}" for t in POINT_VEHICLES[border_point])
 
 
 # Button handler
@@ -466,16 +483,17 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     elif data in CALLBACK_MAP_CURRENT:
         checkpoint_id, border_points_names = CALLBACK_MAP_CURRENT[data]
         countCar, countTruck, countBus, countMotorcycle, current_timestamp = get_queue_length_current(checkpoint_id)
+        queue = {"car": countCar, "truck": countTruck, "bus": countBus, "motorcycle": countMotorcycle}
 
-        if border_points_names in ("benyakoni", "kamenny_log", "grigorovschina"):
-            message = ESTIMATIONS[user_lang]["border_points_names"][border_points_names] + "\n" + current_timestamp + "\n\n"
-            message += f"🚗 {countCar}    🚚 {countTruck}    🚌 {countBus}    🏍️ {countMotorcycle}\n\n"
-        elif border_points_names in ("brest_bts"):
-            message = ESTIMATIONS[user_lang]["border_points_names"][border_points_names] + "\n" + current_timestamp + "\n\n"
-            message += f"🚗 {countCar}    🚌 {countBus}    🏍️ {countMotorcycle}\n\n"
-        elif border_points_names in ("kozlovichi"):
-            message = ESTIMATIONS[user_lang]["border_points_names"][border_points_names] + "\n" + current_timestamp + "\n\n"
-            message += f"🚚 {countTruck}"
+        message = ESTIMATIONS[user_lang]["border_points_names"][border_points_names] + "\n" + current_timestamp + "\n\n"
+        message += CURRENT[user_lang]["queue"] + ": " + counts_line(queue, border_points_names) + "\n"
+
+        stats = get_checkpoint_statistics(checkpoint_id)
+        if stats:
+            last_hour = {t: stats[f"{t}LastHour"] for t in VEHICLE_ICONS}
+            last_day = {t: stats[f"{t}LastDay"] for t in VEHICLE_ICONS}
+            message += CURRENT[user_lang]["last_hour"] + ": " + counts_line(last_hour, border_points_names) + "\n"
+            message += CURRENT[user_lang]["last_day"] + ": " + counts_line(last_day, border_points_names) + "\n"
 
         await query.edit_message_text(
             message,
