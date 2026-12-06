@@ -486,14 +486,14 @@ async def button_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         queue = {"car": countCar, "truck": countTruck, "bus": countBus, "motorcycle": countMotorcycle}
 
         message = ESTIMATIONS[user_lang]["border_points_names"][border_points_names] + "\n" + current_timestamp + "\n\n"
-        message += CURRENT[user_lang]["queue"] + ": " + counts_line(queue, border_points_names) + "\n"
+        message += CURRENT[user_lang]["queue"] + ":\n" + counts_line(queue, border_points_names) + "\n"
 
         stats = get_checkpoint_statistics(checkpoint_id)
         if stats:
             last_hour = {t: stats[f"{t}LastHour"] for t in VEHICLE_ICONS}
             last_day = {t: stats[f"{t}LastDay"] for t in VEHICLE_ICONS}
-            message += CURRENT[user_lang]["last_hour"] + ": " + counts_line(last_hour, border_points_names) + "\n"
-            message += CURRENT[user_lang]["last_day"] + ": " + counts_line(last_day, border_points_names) + "\n"
+            message += CURRENT[user_lang]["last_hour"] + ":\n" + counts_line(last_hour, border_points_names) + "\n"
+            message += CURRENT[user_lang]["last_day"] + ":\n" + counts_line(last_day, border_points_names) + "\n"
 
         await query.edit_message_text(
             message,
