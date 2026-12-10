@@ -16,6 +16,9 @@ load_dotenv()
 
 POLL_INTERVAL = 60
 CHECKPOINT_URL = "https://belarusborder.by/info/checkpoint?token=bts47d5f-6420-4f74-8f78-42e8e4370cc4"
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+}
 
 # zone name -> (checkpoint id, field that holds the queue length)
 ZONES = {
@@ -26,7 +29,7 @@ ZONES = {
 
 def fetch_queue_lengths() -> dict:
     """Return {zone_name: queue_length} for all zones, using one API request."""
-    response = requests.get(CHECKPOINT_URL, timeout=15)
+    response = requests.get(CHECKPOINT_URL, headers=HEADERS, timeout=15)
     response.raise_for_status()
     by_id = {cp["id"]: cp for cp in response.json()["result"]}
     lengths = {}
